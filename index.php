@@ -38,3 +38,30 @@ function initialisationEmployes(): array
 }
 
 $employes = initialisationEmployes();
+
+function verifieDoublons(array $tableau,string $element):bool{
+    foreach ($tableau as $dep) {
+        if($dep['nom'] === $element)
+            {
+                return true;
+            }
+    }
+    return false;
+}
+
+function ajouteDansTablauxDepartement(array &$tableau, array $dep):void{
+    array_push($tableau,$dep);
+}
+
+function listeDepartement(array $employes):array{
+    $departements = [];
+    foreach ($employes as $employe) {
+        if (!verifieDoublons($departements,$employe['departement']['nom'])) {
+            ajouteDansTablauxDepartement($departements,$employe['departement']);
+        }
+    }
+    return $departements;
+}
+
+$de = listeDepartement($employes);
+print_r($de);
